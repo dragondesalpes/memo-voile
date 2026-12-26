@@ -7,53 +7,74 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Righteous&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#0369A1',
+              dark: '#075985',
+              light: '#E0F2FE',
+              ink: '#0F172A',
+              muted: '#475569',
+              surface: '#F8FAFC',
+              line: '#E2E8F0'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
   <style>
-    body { font-family: 'Nunito', sans-serif; }
-    h1, h2, h3, .font-title { font-family: 'Righteous', cursive; letter-spacing: 0.02em; }
-    .page-section { display: none; animation: fadeIn 0.25s ease-in-out; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #0F172A; }
+    .page-section { display: none; animation: fadeIn 0.2s ease-out; }
     .page-section.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
     .flip-card { perspective: 1000px; }
-    .flip-card-inner { transition: transform 0.6s; transform-style: preserve-3d; }
+    .flip-card-inner { transition: transform 0.55s cubic-bezier(.4,.2,.2,1); transform-style: preserve-3d; }
     .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
     .flip-face { backface-visibility: hidden; }
     .flip-back { transform: rotateY(180deg); }
     .img-placeholder {
-      background: repeating-linear-gradient(45deg, #E0F2FE, #E0F2FE 10px, #BAE6FD 10px, #BAE6FD 20px);
-      border: 2px dashed #0284C7;
+      background-color: #F1F5F9;
+      background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+      background-size: 16px 16px;
+      border: 1px dashed #94A3B8;
     }
   </style>
 </head>
-<body class="bg-sky-50 text-slate-800 antialiased flex flex-col min-h-screen">
+<body class="bg-white text-brand-ink antialiased flex flex-col min-h-screen">
 
-  <!-- NAVIGATION (Compacte avec menu déroulant mobile) -->
-  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b-2 border-sky-200 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
-      <!-- Logo -->
-      <button onclick="showPage('accueil')" class="flex items-center gap-2 font-title text-xl sm:text-2xl text-sky-600 hover:text-sky-700 transition">
-        <span>⛵</span>
+  <!-- NAVIGATION -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-brand-line">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
+      <button onclick="showPage('accueil')" class="flex items-center gap-2 font-extrabold text-xl tracking-tight text-brand-ink">
+        <span class="w-7 h-7 rounded-lg bg-brand text-white flex items-center justify-center text-sm">M</span>
         <span>Mémo-Voile</span>
       </button>
 
-      <!-- Menu PC (caché sur mobile) -->
-      <nav class="hidden md:flex items-center gap-3 text-base font-bold">
-        <button onclick="showPage('accueil')" class="nav-btn px-3 py-1.5 rounded-xl bg-sky-100 text-sky-700 transition" data-target="accueil" data-fr="Accueil" data-en="Home">Accueil</button>
-        <button onclick="showPage('decouvrir')" class="nav-btn px-3 py-1.5 rounded-xl text-slate-600 hover:bg-sky-50 transition" data-target="decouvrir" data-fr="Découvrir" data-en="Discover">Découvrir</button>
-        <button onclick="showPage('apropos')" class="nav-btn px-3 py-1.5 rounded-xl text-slate-600 hover:bg-sky-50 transition" data-target="apropos" data-fr="À propos" data-en="About">À propos</button>
-        <button onclick="showPage('contact')" class="nav-btn px-3 py-1.5 rounded-xl text-slate-600 hover:bg-sky-50 transition" data-target="contact" data-fr="Abonnez-vous" data-en="Subscribe">Abonnez-vous</button>
+      <!-- Menu Desktop -->
+      <nav class="hidden md:flex items-center gap-1 text-sm font-semibold text-brand-muted">
+        <button onclick="showPage('accueil')" class="nav-btn px-3.5 py-2 rounded-lg text-brand-ink bg-brand-surface transition" data-target="accueil" data-fr="Accueil" data-en="Home">Accueil</button>
+        <button onclick="showPage('decouvrir')" class="nav-btn px-3.5 py-2 rounded-lg hover:text-brand-ink hover:bg-brand-surface transition" data-target="decouvrir" data-fr="Découvrir" data-en="Discover">Découvrir</button>
+        <button onclick="showPage('apropos')" class="nav-btn px-3.5 py-2 rounded-lg hover:text-brand-ink hover:bg-brand-surface transition" data-target="apropos" data-fr="À propos" data-en="About">À propos</button>
+        <button onclick="showPage('contact')" class="nav-btn px-3.5 py-2 rounded-lg hover:text-brand-ink hover:bg-brand-surface transition" data-target="contact" data-fr="Abonnez-vous" data-en="Subscribe">Abonnez-vous</button>
       </nav>
 
       <!-- Actions droite -->
-      <div class="flex items-center gap-2">
-        <button id="langToggle" class="text-xs font-extrabold px-2.5 py-1.5 rounded-xl border-2 border-sky-300 text-sky-700 hover:bg-sky-100 transition">EN</button>
+      <div class="flex items-center gap-2.5">
+        <button id="langToggle" class="text-xs font-bold px-2.5 py-1.5 rounded-lg border border-brand-line text-brand-muted hover:text-brand-ink hover:border-slate-300 transition">EN</button>
         <a href="https://laruchequebec.com" target="_blank" rel="noopener"
-           class="hidden sm:inline-block bg-orange-500 hover:bg-orange-600 text-white text-sm font-extrabold px-4 py-2 rounded-xl shadow transition"
+           class="hidden sm:inline-flex items-center bg-brand-ink hover:bg-black text-white text-sm font-semibold px-4 py-2 rounded-full transition"
            data-fr="La Ruche" data-en="La Ruche">La Ruche</a>
-        <!-- Bouton Hamburger (visible uniquement sur mobile) -->
         <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Menu"
-                class="md:hidden p-2 rounded-xl border-2 border-sky-200 text-sky-700 hover:bg-sky-100 transition">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                class="md:hidden p-2 rounded-lg border border-brand-line text-brand-ink hover:bg-brand-surface transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
         </button>
@@ -61,21 +82,21 @@
     </div>
 
     <!-- Menu déroulant mobile -->
-    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-sky-100 px-4 py-3 space-y-2 shadow-md">
-      <button onclick="showPage('accueil')" class="nav-btn block w-full text-left px-4 py-2.5 rounded-xl bg-sky-100 text-sky-700 font-bold" data-target="accueil" data-fr="Accueil" data-en="Home">Accueil</button>
-      <button onclick="showPage('decouvrir')" class="nav-btn block w-full text-left px-4 py-2.5 rounded-xl text-slate-600 hover:bg-sky-50 font-bold" data-target="decouvrir" data-fr="Découvrir" data-en="Discover">Découvrir</button>
-      <button onclick="showPage('apropos')" class="nav-btn block w-full text-left px-4 py-2.5 rounded-xl text-slate-600 hover:bg-sky-50 font-bold" data-target="apropos" data-fr="À propos" data-en="About">À propos</button>
-      <button onclick="showPage('contact')" class="nav-btn block w-full text-left px-4 py-2.5 rounded-xl text-slate-600 hover:bg-sky-50 font-bold" data-target="contact" data-fr="Abonnez-vous" data-en="Subscribe">Abonnez-vous</button>
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-brand-line px-5 py-3 space-y-1 shadow-lg">
+      <button onclick="showPage('accueil')" class="nav-btn block w-full text-left px-3.5 py-2.5 rounded-lg bg-brand-surface text-brand-ink text-sm font-semibold" data-target="accueil" data-fr="Accueil" data-en="Home">Accueil</button>
+      <button onclick="showPage('decouvrir')" class="nav-btn block w-full text-left px-3.5 py-2.5 rounded-lg text-brand-muted hover:bg-brand-surface text-sm font-semibold" data-target="decouvrir" data-fr="Découvrir" data-en="Discover">Découvrir</button>
+      <button onclick="showPage('apropos')" class="nav-btn block w-full text-left px-3.5 py-2.5 rounded-lg text-brand-muted hover:bg-brand-surface text-sm font-semibold" data-target="apropos" data-fr="À propos" data-en="About">À propos</button>
+      <button onclick="showPage('contact')" class="nav-btn block w-full text-left px-3.5 py-2.5 rounded-lg text-brand-muted hover:bg-brand-surface text-sm font-semibold" data-target="contact" data-fr="Abonnez-vous" data-en="Subscribe">Abonnez-vous</button>
       <a href="https://laruchequebec.com" target="_blank" rel="noopener"
-         class="block w-full text-center bg-orange-500 hover:bg-orange-600 text-white font-extrabold px-4 py-2.5 rounded-xl shadow transition mt-2"
-         data-fr="Aller sur La Ruche" data-en="Go to La Ruche">Aller sur La Ruche</a>
+         class="block w-full text-center bg-brand-ink hover:bg-black text-white text-sm font-semibold px-4 py-2.5 rounded-full transition mt-2"
+         data-fr="Voir la campagne La Ruche" data-en="Go to La Ruche">Voir la campagne La Ruche</a>
     </div>
   </header>
 
   <!-- BANNIÈRE VERSION ANGLAISE -->
-  <div id="enBanner" class="hidden bg-amber-100 border-b border-amber-300 text-amber-900 text-center text-sm font-bold py-2.5 px-4">
-    🌊 The English edition of Mémo-Voile isn't available yet!
-    <button onclick="showPage('contact')" class="underline hover:text-orange-600 ml-1">Subscribe here</button> to be notified when it launches.
+  <div id="enBanner" class="hidden bg-brand-light border-b border-brand/20 text-brand-dark text-center text-xs sm:text-sm font-medium py-2.5 px-4">
+    The English edition of Mémo-Voile isn't available yet.
+    <button onclick="showPage('contact')" class="underline font-semibold hover:text-brand-ink ml-1">Subscribe here</button> to be notified when it launches.
   </div>
 
   <main class="flex-grow">
@@ -83,79 +104,110 @@
     <!-- ================= PAGE 1 : ACCUEIL ================= -->
     <section id="accueil" class="page-section active">
       <!-- Hero -->
-      <div class="bg-gradient-to-br from-sky-400 via-sky-500 to-cyan-500 text-white py-16 px-4">
-        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+      <div class="bg-white py-16 sm:py-24 px-5">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
           <div>
-            <span class="inline-block bg-white/25 text-white text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-4"
-                  data-fr="52 cartes illustrées • Conçu au Québec"
-                  data-en="52 Illustrated Cards • Designed in Quebec">
-              52 cartes illustrées • Conçu au Québec
+            <span class="inline-flex items-center gap-1.5 bg-brand-light text-brand-dark text-xs font-semibold px-3 py-1 rounded-full mb-5"
+                  data-fr="Édition Canada • 52 cartes illustrées"
+                  data-en="Canada Edition • 52 Illustrated Cards">
+              Édition Canada • 52 cartes illustrées
             </span>
-            <h1 class="text-4xl sm:text-5xl leading-tight mb-4 drop-shadow-sm"
-                data-fr="Apprenez la voile sans vous prendre la tête !"
-                data-en="Learn sailing the fun, visual way!">
-              Apprenez la voile sans vous prendre la tête !
+            <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.1] text-brand-ink mb-5"
+                data-fr="Maîtrisez la voile, une carte à la fois."
+                data-en="Master sailing, one card at a time.">
+              Maîtrisez la voile, une carte à la fois.
             </h1>
-            <p class="text-lg text-sky-50 font-semibold mb-8"
-               data-fr="Des cartes-mémoire colorées en format paysage pour réviser le balisage, les priorités et les manœuvres dans le cockpit ou à la maison."
-               data-en="Colorful landscape flashcards to review buoys, right-of-way rules, and maneuvers in the cockpit or at home.">
-              Des cartes-mémoire colorées en format paysage pour réviser le balisage, les priorités et les manœuvres dans le cockpit ou à la maison.
+            <p class="text-lg text-brand-muted leading-relaxed mb-8 max-w-lg"
+               data-fr="Des cartes-mémoire en format paysage pour réviser le balisage, les priorités et les manœuvres. Conçu au Québec pour réviser seul ou en équipage."
+               data-en="Landscape flashcards designed to review buoys, right-of-way rules, and maneuvers. Made in Quebec for solo or crew practice.">
+              Des cartes-mémoire en format paysage pour réviser le balisage, les priorités et les manœuvres. Conçu au Québec pour réviser seul ou en équipage.
             </p>
             <div class="flex flex-wrap gap-3">
-              <button onclick="showPage('decouvrir')" class="bg-white text-sky-600 hover:bg-sky-50 font-extrabold px-6 py-3 rounded-2xl shadow-md transition"
-                      data-fr="Explorer les 4 niveaux" data-en="Explore the 4 levels">Explorer les 4 niveaux</button>
-              <button onclick="showPage('contact')" class="bg-orange-500 hover:bg-orange-600 text-white font-extrabold px-6 py-3 rounded-2xl shadow-md transition"
-                      data-fr="S'abonner à l'infolettre" data-en="Join the waitlist">S'abonner à l'infolettre</button>
+              <button onclick="showPage('contact')"
+                      class="bg-brand hover:bg-brand-dark text-white font-semibold text-sm px-6 py-3 rounded-full shadow-sm transition"
+                      data-fr="S'abonner au lancement" data-en="Join the waitlist">
+                S'abonner au lancement
+              </button>
+              <button onclick="showPage('decouvrir')"
+                      class="border border-brand-line hover:border-brand-ink text-brand-ink font-semibold text-sm px-6 py-3 rounded-full transition"
+                      data-fr="Explorer les 4 niveaux" data-en="Explore the 4 levels">
+                Explorer les 4 niveaux
+              </button>
             </div>
+            <p class="text-xs text-brand-muted mt-4" data-fr="Balisage AISM/IALA Région B • 14 ans et +" data-en="IALA Region B Buoyage • Ages 14+">
+              Balisage AISM/IALA Région B • 14 ans et +
+            </p>
           </div>
 
-          <div class="img-placeholder rounded-3xl h-72 sm:h-80 flex flex-col items-center justify-center text-sky-800 p-6 text-center shadow-xl">
-            <span class="text-4xl mb-2">📦</span>
-            <p class="font-extrabold text-lg" data-fr="VISUEL 1 : Boîte + cartes format paysage" data-en="IMAGE 1: Box + landscape cards photo">VISUEL 1 : Boîte + cartes format paysage</p>
-            <p class="text-xs font-semibold opacity-75">Format 16:9 — ex: hero-boite.jpg</p>
+          <div class="img-placeholder rounded-2xl h-72 sm:h-96 flex flex-col items-center justify-center text-slate-500 p-6 text-center">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Emplacement visuel</span>
+            <p class="font-semibold text-sm text-brand-ink" data-fr="VISUEL 1 : Boîte + cartes format paysage" data-en="IMAGE 1: Box + landscape cards">VISUEL 1 : Boîte + cartes format paysage</p>
+            <p class="text-xs text-slate-400 mt-1">16:9 — hero-boite.jpg</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bandeau repères rapides -->
+      <div class="bg-brand-surface border-y border-brand-line py-8 px-5">
+        <div class="max-w-5xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
+          <div>
+            <p class="text-2xl font-extrabold text-brand-ink">52</p>
+            <p class="text-xs font-medium text-brand-muted mt-1" data-fr="Cartes par boîte" data-en="Cards per deck">Cartes par boîte</p>
+          </div>
+          <div>
+            <p class="text-2xl font-extrabold text-brand-ink">4</p>
+            <p class="text-xs font-medium text-brand-muted mt-1" data-fr="Niveaux progressifs" data-en="Progressive levels">Niveaux progressifs</p>
+          </div>
+          <div>
+            <p class="text-2xl font-extrabold text-brand-ink">6</p>
+            <p class="text-xs font-medium text-brand-muted mt-1" data-fr="Thèmes essentiels" data-en="Core themes">Thèmes essentiels</p>
+          </div>
+          <div>
+            <p class="text-2xl font-extrabold text-brand-ink">IALA B</p>
+            <p class="text-xs font-medium text-brand-muted mt-1" data-fr="Norme Canada / Québec" data-en="Canada / Quebec standard">Norme Canada / Québec</p>
           </div>
         </div>
       </div>
 
       <!-- Exemple interactif (FORMAT PAYSAGE) -->
-      <div class="max-w-5xl mx-auto py-16 px-4 grid md:grid-cols-2 gap-10 items-center">
+      <div class="max-w-6xl mx-auto py-20 px-5 grid md:grid-cols-2 gap-12 items-center">
         <div>
-          <h2 class="text-3xl text-sky-700 mb-4" data-fr="Testez une carte en direct !" data-en="Try a card right now!">Testez une carte en direct !</h2>
-          <p class="text-slate-600 text-lg mb-6"
-             data-fr="Au recto, une situation illustrée à deviner. Au verso, la réponse claire et un moyen mnémotechnique pour ne plus jamais l'oublier."
-             data-en="Front: an illustrated scenario to guess. Back: a clear answer and a memory tip so you never forget it.">
-            Au recto, une situation illustrée à deviner. Au verso, la réponse claire et un moyen mnémotechnique pour ne plus jamais l'oublier.
+          <span class="text-xs font-bold uppercase tracking-wider text-brand mb-2 block" data-fr="Comment ça fonctionne" data-en="How it works">Comment ça fonctionne</span>
+          <h2 class="text-3xl font-extrabold tracking-tight text-brand-ink mb-4" data-fr="Testez une carte en direct" data-en="Try a card live">Testez une carte en direct</h2>
+          <p class="text-brand-muted leading-relaxed mb-6"
+             data-fr="Au recto, une situation illustrée à deviner. Au verso, la réponse claire et un moyen mnémotechnique pour retenir durablement."
+             data-en="Front: an illustrated scenario to solve. Back: a concise answer and memory tip so it sticks.">
+            Au recto, une situation illustrée à deviner. Au verso, la réponse claire et un moyen mnémotechnique pour retenir durablement.
           </p>
-          <div class="img-placeholder rounded-2xl h-32 flex items-center justify-center text-sky-800 font-bold text-sm p-4 text-center">
-            <span data-fr="VISUEL 2 : Ambiance équipage / cartes dans le cockpit (cockpit.jpg)" data-en="IMAGE 2: Crew playing cards in cockpit (cockpit.jpg)">VISUEL 2 : Ambiance équipage / cartes dans le cockpit (cockpit.jpg)</span>
+          <div class="img-placeholder rounded-xl h-32 flex items-center justify-center text-slate-500 text-xs font-semibold p-4 text-center">
+            <span data-fr="VISUEL 2 : Cartes dans le cockpit (cockpit.jpg)" data-en="IMAGE 2: Cards in the cockpit (cockpit.jpg)">VISUEL 2 : Cartes dans le cockpit (cockpit.jpg)</span>
           </div>
         </div>
 
         <div class="flex justify-center">
-          <!-- Carte PAYSAGE -->
           <div class="flip-card w-full max-w-md h-64 cursor-pointer" onclick="this.classList.toggle('flipped')">
             <div class="flip-card-inner relative w-full h-full">
-              <div class="flip-face absolute inset-0 bg-white border-4 border-sky-400 rounded-3xl shadow-xl p-5 flex gap-4 items-center">
-                <div class="img-placeholder rounded-2xl w-1/2 h-full flex items-center justify-center text-sky-800 text-xs font-bold p-2 text-center">
-                  <span data-fr="VISUEL : Recto paysage" data-en="IMAGE: Landscape front">VISUEL : Recto paysage</span>
+              <div class="flip-face absolute inset-0 bg-white border border-brand-line rounded-2xl shadow-sm hover:shadow-md transition p-5 flex gap-4 items-center">
+                <div class="img-placeholder rounded-xl w-1/2 h-full flex items-center justify-center text-slate-500 text-xs font-semibold p-2 text-center">
+                  <span data-fr="Recto paysage" data-en="Landscape front">Recto paysage</span>
                 </div>
                 <div class="w-1/2 flex flex-col justify-between h-full py-1">
-                  <span class="text-xs font-extrabold uppercase text-sky-600 bg-sky-100 px-2.5 py-1 rounded-full self-start" data-fr="Bouées • N1" data-en="Buoys • L1">Bouées • N1</span>
-                  <p class="font-extrabold text-slate-800 text-base leading-snug" data-fr="Où passent les eaux les plus profondes ?" data-en="Where is the deepest water?">Où passent les eaux les plus profondes ?</p>
-                  <p class="text-xs font-bold text-sky-500" data-fr="↻ Cliquez pour retourner" data-en="↻ Click to flip">↻ Cliquez pour retourner</p>
+                  <span class="text-[11px] font-semibold text-brand-dark bg-brand-light px-2.5 py-1 rounded-full self-start" data-fr="Balisage • N1" data-en="Buoyage • L1">Balisage • N1</span>
+                  <p class="font-bold text-brand-ink text-base leading-snug" data-fr="Où passent les eaux les plus profondes ?" data-en="Where is the deepest water?">Où passent les eaux les plus profondes ?</p>
+                  <p class="text-xs font-semibold text-brand" data-fr="Cliquer pour retourner →" data-en="Click to flip →">Cliquer pour retourner →</p>
                 </div>
               </div>
-              <div class="flip-face flip-back absolute inset-0 bg-sky-600 text-white border-4 border-sky-300 rounded-3xl shadow-xl p-6 flex flex-col justify-between">
-                <span class="text-xs font-extrabold uppercase bg-white/20 px-3 py-1 rounded-full self-start" data-fr="Réponse" data-en="Answer">Réponse</span>
+              <div class="flip-face flip-back absolute inset-0 bg-brand-ink text-white rounded-2xl shadow-md p-6 flex flex-col justify-between">
+                <span class="text-[11px] font-semibold bg-white/15 px-2.5 py-1 rounded-full self-start" data-fr="Réponse" data-en="Answer">Réponse</span>
                 <div>
-                  <h3 class="text-2xl mb-1" data-fr="Cardinale Ouest" data-en="West Cardinal">Cardinale Ouest</h3>
-                  <p class="text-sm font-semibold text-sky-50 leading-relaxed"
-                     data-fr="Les eaux les plus profondes sont à l'ouest. Astuce : les deux cônes pointes opposées dessinent une taille de guêpe (W = West)."
+                  <h3 class="text-xl font-bold mb-1.5" data-fr="Cardinale Ouest" data-en="West Cardinal">Cardinale Ouest</h3>
+                  <p class="text-sm text-slate-300 leading-relaxed"
+                     data-fr="Les eaux les plus profondes sont à l'ouest. Astuce : les deux cônes pointes opposées forment une taille de guêpe (W = West)."
                      data-en="The deepest water is to the west. Tip: the two cones pointing away form a wine-glass shape (W = West).">
-                    Les eaux les plus profondes sont à l'ouest. Astuce : les deux cônes pointes opposées dessinent une taille de guêpe (W = West).
+                    Les eaux les plus profondes sont à l'ouest. Astuce : les deux cônes pointes opposées forment une taille de guêpe (W = West).
                   </p>
                 </div>
-                <p class="text-xs font-bold text-sky-200" data-fr="↻ Cliquez pour revenir" data-en="↻ Click to flip back">↻ Cliquez pour revenir</p>
+                <p class="text-xs font-medium text-slate-400" data-fr="← Cliquer pour revenir" data-en="← Click to flip back">← Cliquer pour revenir</p>
               </div>
             </div>
           </div>
@@ -163,33 +215,32 @@
       </div>
 
       <!-- FRISE TEMPORELLE -->
-      <div class="bg-white border-y-2 border-sky-100 py-14 px-4">
+      <div class="bg-brand-surface border-t border-brand-line py-20 px-5">
         <div class="max-w-5xl mx-auto">
-          <h2 class="text-3xl text-sky-700 text-center mb-10" data-fr="Feuille de route du projet" data-en="Project Roadmap">Feuille de route du projet</h2>
-          <div class="grid sm:grid-cols-4 gap-6 relative">
-            <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-5 text-center">
-              <div class="w-10 h-10 rounded-full bg-sky-500 text-white font-extrabold flex items-center justify-center mx-auto mb-3">1</div>
-              <h3 class="text-lg text-sky-800 mb-1" data-fr="Prototypage" data-en="Prototyping">Prototypage</h3>
-              <p class="text-xs font-bold text-teal-600 uppercase mb-2" data-fr="Terminé ✓" data-en="Completed ✓">Terminé ✓</p>
-              <p class="text-sm text-slate-600 font-semibold" data-fr="Illustrations, validation des règles et tests en mer." data-en="Artwork, rule checks, and sea trials.">Illustrations, validation des règles et tests en mer.</p>
+          <div class="text-center mb-12">
+            <span class="text-xs font-bold uppercase tracking-wider text-brand mb-2 block" data-fr="Feuille de route" data-en="Roadmap">Feuille de route</span>
+            <h2 class="text-3xl font-extrabold tracking-tight text-brand-ink" data-fr="Les étapes du lancement" data-en="Launch milestones">Les étapes du lancement</h2>
+          </div>
+          <div class="grid sm:grid-cols-4 gap-5">
+            <div class="bg-white border border-brand-line rounded-xl p-5">
+              <span class="inline-block text-[11px] font-bold text-brand-dark bg-brand-light px-2.5 py-0.5 rounded-full mb-3" data-fr="Terminé" data-en="Completed">Terminé</span>
+              <h3 class="font-bold text-brand-ink mb-1" data-fr="1. Prototypage" data-en="1. Prototyping">1. Prototypage</h3>
+              <p class="text-sm text-brand-muted" data-fr="Illustrations, validation des règles et tests en mer." data-en="Artwork, rule checks, and sea trials.">Illustrations, validation des règles et tests en mer.</p>
             </div>
-            <div class="bg-orange-50 border-2 border-orange-400 rounded-2xl p-5 text-center shadow-sm">
-              <div class="w-10 h-10 rounded-full bg-orange-500 text-white font-extrabold flex items-center justify-center mx-auto mb-3">2</div>
-              <h3 class="text-lg text-orange-700 mb-1" data-fr="La Ruche" data-en="La Ruche">La Ruche</h3>
-              <p class="text-xs font-bold text-orange-600 uppercase mb-2" data-fr="En cours / À venir" data-en="Upcoming">En cours / À venir</p>
-              <p class="text-sm text-slate-600 font-semibold" data-fr="Précommandes du Niveau 1 : Débutant (édition FR)." data-en="Pre-orders for Level 1: Beginner (FR edition).">Précommandes du Niveau 1 : Débutant (édition FR).</p>
+            <div class="bg-white border-2 border-brand rounded-xl p-5 shadow-sm">
+              <span class="inline-block text-[11px] font-bold text-white bg-brand px-2.5 py-0.5 rounded-full mb-3" data-fr="Prochaine étape" data-en="Up next">Prochaine étape</span>
+              <h3 class="font-bold text-brand-ink mb-1" data-fr="2. La Ruche" data-en="2. La Ruche">2. La Ruche</h3>
+              <p class="text-sm text-brand-muted" data-fr="Précommandes du Niveau 1 : Débutant (édition FR)." data-en="Pre-orders for Level 1: Beginner (FR).">Précommandes du Niveau 1 : Débutant (édition FR).</p>
             </div>
-            <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-5 text-center">
-              <div class="w-10 h-10 rounded-full bg-sky-300 text-sky-900 font-extrabold flex items-center justify-center mx-auto mb-3">3</div>
-              <h3 class="text-lg text-sky-800 mb-1" data-fr="Impression" data-en="Production">Impression</h3>
-              <p class="text-xs font-bold text-slate-500 uppercase mb-2" data-fr="Étape suivante" data-en="Next step">Étape suivante</p>
-              <p class="text-sm text-slate-600 font-semibold" data-fr="Fabrication des boîtes et des paquets de 52 cartes." data-en="Printing of the boxes and 52-card decks.">Fabrication des boîtes et des paquets de 52 cartes.</p>
+            <div class="bg-white border border-brand-line rounded-xl p-5">
+              <span class="inline-block text-[11px] font-semibold text-brand-muted bg-brand-surface px-2.5 py-0.5 rounded-full mb-3" data-fr="À venir" data-en="Planned">À venir</span>
+              <h3 class="font-bold text-brand-ink mb-1" data-fr="3. Impression" data-en="3. Production">3. Impression</h3>
+              <p class="text-sm text-brand-muted" data-fr="Fabrication des boîtes et des paquets de 52 cartes." data-en="Printing boxes and 52-card decks.">Fabrication des boîtes et des paquets de 52 cartes.</p>
             </div>
-            <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-5 text-center">
-              <div class="w-10 h-10 rounded-full bg-sky-300 text-sky-900 font-extrabold flex items-center justify-center mx-auto mb-3">4</div>
-              <h3 class="text-lg text-sky-800 mb-1" data-fr="Livraison" data-en="Shipping">Livraison</h3>
-              <p class="text-xs font-bold text-slate-500 uppercase mb-2" data-fr="Objectif" data-en="Goal">Objectif</p>
-              <p class="text-sm text-slate-600 font-semibold" data-fr="Envoi aux contributeurs et mise en ligne." data-en="Shipping to backers & launch.">Envoi aux contributeurs et mise en ligne.</p>
+            <div class="bg-white border border-brand-line rounded-xl p-5">
+              <span class="inline-block text-[11px] font-semibold text-brand-muted bg-brand-surface px-2.5 py-0.5 rounded-full mb-3" data-fr="Objectif" data-en="Target">Objectif</span>
+              <h3 class="font-bold text-brand-ink mb-1" data-fr="4. Livraison" data-en="4. Shipping">4. Livraison</h3>
+              <p class="text-sm text-brand-muted" data-fr="Envoi aux contributeurs et distribution." data-en="Shipping to backers & launch.">Envoi aux contributeurs et distribution.</p>
             </div>
           </div>
         </div>
@@ -197,73 +248,71 @@
     </section>
 
     <!-- ================= PAGE 2 : DÉCOUVRIR ================= -->
-    <section id="decouvrir" class="page-section py-14 px-4 max-w-6xl mx-auto">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <h2 class="text-4xl text-sky-700 mb-3" data-fr="Découvrir la collection" data-en="Discover the collection">Découvrir la collection</h2>
-        <p class="text-slate-600 text-lg font-semibold"
-           data-fr="4 niveaux progressifs et 6 thèmes essentiels pour passer de novice à skipper confiant."
-           data-en="4 progressive levels and 6 core themes to go from beginner to confident skipper.">
-          4 niveaux progressifs et 6 thèmes essentiels pour passer de novice à skipper confiant.
+    <section id="decouvrir" class="page-section py-16 px-5 max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-bold uppercase tracking-wider text-brand mb-2 block" data-fr="La collection" data-en="Collection">La collection</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-brand-ink mb-3" data-fr="Découvrir les 4 niveaux" data-en="Discover the 4 levels">Découvrir les 4 niveaux</h2>
+        <p class="text-brand-muted text-lg"
+           data-fr="Une progression structurée de vos premiers bords jusqu'à la maîtrise complète."
+           data-en="A structured progression from your first tack to full confidence at sea.">
+          Une progression structurée de vos premiers bords jusqu'à la maîtrise complète.
         </p>
       </div>
 
       <!-- 3 EXEMPLES DE CARTES INTERACTIVES (FORMAT PAYSAGE) -->
       <div class="mb-16">
-        <h3 class="text-2xl text-sky-700 text-center mb-6" data-fr="Exemples de cartes (cliquez pour retourner)" data-en="Sample cards (click to flip)">Exemples de cartes (cliquez pour retourner)</h3>
+        <h3 class="text-lg font-bold text-brand-ink mb-5" data-fr="Aperçu interactif (cliquez sur une carte)" data-en="Interactive preview (click a card)">Aperçu interactif (cliquez sur une carte)</h3>
         <div class="grid md:grid-cols-3 gap-6">
-          <!-- Carte 1 -->
           <div class="flip-card w-full h-56 cursor-pointer" onclick="this.classList.toggle('flipped')">
             <div class="flip-card-inner relative w-full h-full">
-              <div class="flip-face absolute inset-0 bg-white border-2 border-cyan-400 rounded-2xl shadow-md p-4 flex gap-3 items-center">
-                <div class="img-placeholder rounded-xl w-5/12 h-full flex items-center justify-center text-[10px] font-bold text-sky-800 p-1 text-center">bouee.jpg</div>
+              <div class="flip-face absolute inset-0 bg-white border border-brand-line rounded-2xl shadow-sm hover:shadow-md transition p-4 flex gap-3.5 items-center">
+                <div class="img-placeholder rounded-xl w-5/12 h-full flex items-center justify-center text-[10px] font-semibold text-slate-500 p-1 text-center">bouee.jpg</div>
                 <div class="w-7/12 flex flex-col justify-between h-full">
-                  <span class="text-[10px] font-extrabold uppercase bg-cyan-100 text-cyan-800 px-2 py-0.5 rounded-full self-start" data-fr="Balisage" data-en="Buoyage">Balisage</span>
-                  <p class="font-extrabold text-sm text-slate-800" data-fr="Que signifie une bouée latérale verte en Région B ?" data-en="What does a green lateral buoy mean in Region B?">Que signifie une bouée latérale verte en Région B ?</p>
-                  <span class="text-[11px] font-bold text-sky-500" data-fr="↻ Voir la réponse" data-en="↻ Flip for answer">↻ Voir la réponse</span>
+                  <span class="text-[10px] font-bold uppercase text-brand-dark bg-brand-light px-2 py-0.5 rounded-full self-start" data-fr="Balisage" data-en="Buoyage">Balisage</span>
+                  <p class="font-bold text-sm text-brand-ink leading-snug" data-fr="Que signifie une bouée latérale verte en Région B ?" data-en="What does a green lateral buoy mean in Region B?">Que signifie une bouée latérale verte en Région B ?</p>
+                  <span class="text-[11px] font-semibold text-brand" data-fr="Voir la réponse →" data-en="Flip for answer →">Voir la réponse →</span>
                 </div>
               </div>
-              <div class="flip-face flip-back absolute inset-0 bg-cyan-700 text-white rounded-2xl shadow-md p-5 flex flex-col justify-between">
-                <span class="text-[10px] font-extrabold uppercase bg-white/20 px-2 py-0.5 rounded-full self-start" data-fr="Réponse" data-en="Answer">Réponse</span>
-                <p class="text-sm font-bold leading-snug" data-fr="En revenant du large, laissez la bouée verte à bâbord (à gauche) et la rouge à tribord (à droite)." data-en="Returning from sea, keep green buoys on your port (left) side and red on starboard (right).">En revenant du large, laissez la bouée verte à bâbord (à gauche) et la rouge à tribord (à droite).</p>
-                <span class="text-[11px] font-bold text-cyan-200" data-fr="↻ Retour" data-en="↻ Back">↻ Retour</span>
+              <div class="flip-face flip-back absolute inset-0 bg-brand-ink text-white rounded-2xl p-5 flex flex-col justify-between">
+                <span class="text-[10px] font-bold uppercase bg-white/15 px-2 py-0.5 rounded-full self-start" data-fr="Réponse" data-en="Answer">Réponse</span>
+                <p class="text-sm text-slate-200 leading-relaxed" data-fr="En revenant du large, laissez la bouée verte à bâbord (à gauche) et la rouge à tribord (à droite)." data-en="Returning from sea, keep green buoys on your port (left) side and red on starboard (right).">En revenant du large, laissez la bouée verte à bâbord (à gauche) et la rouge à tribord (à droite).</p>
+                <span class="text-[11px] text-slate-400" data-fr="← Retour" data-en="← Back">← Retour</span>
               </div>
             </div>
           </div>
 
-          <!-- Carte 2 -->
           <div class="flip-card w-full h-56 cursor-pointer" onclick="this.classList.toggle('flipped')">
             <div class="flip-card-inner relative w-full h-full">
-              <div class="flip-face absolute inset-0 bg-white border-2 border-sky-400 rounded-2xl shadow-md p-4 flex gap-3 items-center">
-                <div class="img-placeholder rounded-xl w-5/12 h-full flex items-center justify-center text-[10px] font-bold text-sky-800 p-1 text-center">priorite.jpg</div>
+              <div class="flip-face absolute inset-0 bg-white border border-brand-line rounded-2xl shadow-sm hover:shadow-md transition p-4 flex gap-3.5 items-center">
+                <div class="img-placeholder rounded-xl w-5/12 h-full flex items-center justify-center text-[10px] font-semibold text-slate-500 p-1 text-center">priorite.jpg</div>
                 <div class="w-7/12 flex flex-col justify-between h-full">
-                  <span class="text-[10px] font-extrabold uppercase bg-sky-100 text-sky-800 px-2 py-0.5 rounded-full self-start" data-fr="Règles" data-en="Rules">Règles</span>
-                  <p class="font-extrabold text-sm text-slate-800" data-fr="Deux voiliers se croisent sur des bords opposés : qui a la priorité ?" data-en="Two sailboats on opposite tacks: who has right of way?">Deux voiliers se croisent sur des bords opposés : qui a la priorité ?</p>
-                  <span class="text-[11px] font-bold text-sky-500" data-fr="↻ Voir la réponse" data-en="↻ Flip for answer">↻ Voir la réponse</span>
+                  <span class="text-[10px] font-bold uppercase text-brand-dark bg-brand-light px-2 py-0.5 rounded-full self-start" data-fr="Règles" data-en="Rules">Règles</span>
+                  <p class="font-bold text-sm text-brand-ink leading-snug" data-fr="Deux voiliers se croisent sur des bords opposés : qui est prioritaire ?" data-en="Two sailboats on opposite tacks: who has right of way?">Deux voiliers se croisent sur des bords opposés : qui est prioritaire ?</p>
+                  <span class="text-[11px] font-semibold text-brand" data-fr="Voir la réponse →" data-en="Flip for answer →">Voir la réponse →</span>
                 </div>
               </div>
-              <div class="flip-face flip-back absolute inset-0 bg-sky-700 text-white rounded-2xl shadow-md p-5 flex flex-col justify-between">
-                <span class="text-[10px] font-extrabold uppercase bg-white/20 px-2 py-0.5 rounded-full self-start" data-fr="Réponse" data-en="Answer">Réponse</span>
-                <p class="text-sm font-bold leading-snug" data-fr="Le voilier tribord amure (qui reçoit le vent par la droite) est prioritaire sur le bâbord amure." data-en="The sailboat on starboard tack (wind coming from the right) is stand-on over port tack.">Le voilier tribord amure (qui reçoit le vent par la droite) est prioritaire sur le bâbord amure.</p>
-                <span class="text-[11px] font-bold text-sky-200" data-fr="↻ Retour" data-en="↻ Back">↻ Retour</span>
+              <div class="flip-face flip-back absolute inset-0 bg-brand-ink text-white rounded-2xl p-5 flex flex-col justify-between">
+                <span class="text-[10px] font-bold uppercase bg-white/15 px-2 py-0.5 rounded-full self-start" data-fr="Réponse" data-en="Answer">Réponse</span>
+                <p class="text-sm text-slate-200 leading-relaxed" data-fr="Le voilier tribord amure (vent venant de la droite) est prioritaire sur le bâbord amure." data-en="The sailboat on starboard tack (wind from the right) is stand-on over port tack.">Le voilier tribord amure (vent venant de la droite) est prioritaire sur le bâbord amure.</p>
+                <span class="text-[11px] text-slate-400" data-fr="← Retour" data-en="← Back">← Retour</span>
               </div>
             </div>
           </div>
 
-          <!-- Carte 3 -->
           <div class="flip-card w-full h-56 cursor-pointer" onclick="this.classList.toggle('flipped')">
             <div class="flip-card-inner relative w-full h-full">
-              <div class="flip-face absolute inset-0 bg-white border-2 border-blue-500 rounded-2xl shadow-md p-4 flex gap-3 items-center">
-                <div class="img-placeholder rounded-xl w-5/12 h-full flex items-center justify-center text-[10px] font-bold text-sky-800 p-1 text-center">allure.jpg</div>
+              <div class="flip-face absolute inset-0 bg-white border border-brand-line rounded-2xl shadow-sm hover:shadow-md transition p-4 flex gap-3.5 items-center">
+                <div class="img-placeholder rounded-xl w-5/12 h-full flex items-center justify-center text-[10px] font-semibold text-slate-500 p-1 text-center">allure.jpg</div>
                 <div class="w-7/12 flex flex-col justify-between h-full">
-                  <span class="text-[10px] font-extrabold uppercase bg-blue-100 text-blue-900 px-2 py-0.5 rounded-full self-start" data-fr="Manœuvres" data-en="Maneuvers">Manœuvres</span>
-                  <p class="font-extrabold text-sm text-slate-800" data-fr="Que faire lorsque votre bateau est « vent debout » ?" data-en="What should you do when your boat is 'in irons'?">Que faire lorsque votre bateau est « vent debout » ?</p>
-                  <span class="text-[11px] font-bold text-sky-500" data-fr="↻ Voir la réponse" data-en="↻ Flip for answer">↻ Voir la réponse</span>
+                  <span class="text-[10px] font-bold uppercase text-brand-dark bg-brand-light px-2 py-0.5 rounded-full self-start" data-fr="Manœuvres" data-en="Maneuvers">Manœuvres</span>
+                  <p class="font-bold text-sm text-brand-ink leading-snug" data-fr="Que faire lorsque votre bateau est « vent debout » ?" data-en="What should you do when your boat is 'in irons'?">Que faire lorsque votre bateau est « vent debout » ?</p>
+                  <span class="text-[11px] font-semibold text-brand" data-fr="Voir la réponse →" data-en="Flip for answer →">Voir la réponse →</span>
                 </div>
               </div>
-              <div class="flip-face flip-back absolute inset-0 bg-blue-800 text-white rounded-2xl shadow-md p-5 flex flex-col justify-between">
-                <span class="text-[10px] font-extrabold uppercase bg-white/20 px-2 py-0.5 rounded-full self-start" data-fr="Réponse" data-en="Answer">Réponse</span>
-                <p class="text-sm font-bold leading-snug" data-fr="Abattre (s'écarter du vent) en bordant le foc à contre si nécessaire pour retrouver de l'air et de la vitesse." data-en="Fall off the wind, backing the jib if needed to push the bow away and regain speed.">Abattre (s'écarter du vent) en bordant le foc à contre si nécessaire pour retrouver de l'air et de la vitesse.</p>
-                <span class="text-[11px] font-bold text-blue-200" data-fr="↻ Retour" data-en="↻ Back">↻ Retour</span>
+              <div class="flip-face flip-back absolute inset-0 bg-brand-ink text-white rounded-2xl p-5 flex flex-col justify-between">
+                <span class="text-[10px] font-bold uppercase bg-white/15 px-2 py-0.5 rounded-full self-start" data-fr="Réponse" data-en="Answer">Réponse</span>
+                <p class="text-sm text-slate-200 leading-relaxed" data-fr="Abattre (s'écarter du vent) en bordant le foc à contre si nécessaire pour retrouver de la vitesse." data-en="Fall off the wind, backing the jib if needed to push the bow away and regain speed.">Abattre (s'écarter du vent) en bordant le foc à contre si nécessaire pour retrouver de la vitesse.</p>
+                <span class="text-[11px] text-slate-400" data-fr="← Retour" data-en="← Back">← Retour</span>
               </div>
             </div>
           </div>
@@ -271,142 +320,153 @@
       </div>
 
       <!-- 4 niveaux -->
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
-        <div class="bg-white rounded-3xl shadow-md border-2 border-cyan-300 overflow-hidden flex flex-col">
-          <div class="img-placeholder h-36 flex items-center justify-center text-xs font-bold text-sky-800 p-2 text-center">VISUEL N1 (n1-debutant.jpg)</div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
+        <div class="bg-white border border-brand-line rounded-2xl overflow-hidden flex flex-col">
+          <div class="img-placeholder h-32 flex items-center justify-center text-xs font-semibold text-slate-500">n1-debutant.jpg</div>
           <div class="p-5 flex-grow flex flex-col justify-between">
             <div>
-              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-cyan-100 text-cyan-800">⚓ Niveau 1</span>
-              <h3 class="text-2xl text-cyan-700 mt-2 mb-2" data-fr="Débutant" data-en="Beginner">Débutant</h3>
-              <p class="text-sm text-slate-600 font-semibold" data-fr="50 cartes pour les bases : bouées AISM Région B, priorités simples, vocabulaire et sécurité." data-en="50 cards covering the basics: IALA Region B buoys, basic right of way, vocab, and safety.">50 cartes pour les bases : bouées AISM Région B, priorités simples, vocabulaire et sécurité.</p>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-brand-dark bg-brand-light px-2.5 py-0.5 rounded-full" data-fr="Niveau 1" data-en="Level 1">Niveau 1</span>
+                <span class="text-[11px] font-semibold text-brand" data-fr="Bientôt (FR)" data-en="Soon (FR)">Bientôt (FR)</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-brand-ink mb-1.5" data-fr="Débutant" data-en="Beginner">Débutant</h3>
+              <p class="text-sm text-brand-muted" data-fr="50 cartes : bouées AISM Région B, priorités simples, vocabulaire et sécurité." data-en="50 cards: IALA Region B buoys, basic rules, vocab, and safety.">50 cartes : bouées AISM Région B, priorités simples, vocabulaire et sécurité.</p>
             </div>
-            <span class="mt-4 inline-block text-xs font-extrabold text-orange-600" data-fr="● Bientôt sur La Ruche (FR)" data-en="● Launching soon in French">● Bientôt sur La Ruche (FR)</span>
           </div>
         </div>
 
-        <div class="bg-white rounded-3xl shadow-md border-2 border-sky-400 overflow-hidden flex flex-col">
-          <div class="img-placeholder h-36 flex items-center justify-center text-xs font-bold text-sky-800 p-2 text-center">VISUEL N2 (n2-inter.jpg)</div>
+        <div class="bg-white border border-brand-line rounded-2xl overflow-hidden flex flex-col">
+          <div class="img-placeholder h-32 flex items-center justify-center text-xs font-semibold text-slate-500">n2-inter.jpg</div>
           <div class="p-5 flex-grow flex flex-col justify-between">
             <div>
-              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-sky-100 text-sky-800">⚓⚓ Niveau 2</span>
-              <h3 class="text-2xl text-sky-700 mt-2 mb-2" data-fr="Intermédiaire" data-en="Intermediate">Intermédiaire</h3>
-              <p class="text-sm text-slate-600 font-semibold" data-fr="Navigation côtière, feux de route, prises de ris et manœuvres d'équipage." data-en="Coastal navigation, navigation lights, reefing, and crew maneuvers.">Navigation côtière, feux de route, prises de ris et manœuvres d'équipage.</p>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold text-brand-muted bg-brand-surface px-2.5 py-0.5 rounded-full" data-fr="Niveau 2" data-en="Level 2">Niveau 2</span>
+                <span class="text-[11px] text-slate-400" data-fr="En cours" data-en="In progress">En cours</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-brand-ink mb-1.5" data-fr="Intermédiaire" data-en="Intermediate">Intermédiaire</h3>
+              <p class="text-sm text-brand-muted" data-fr="Navigation côtière, feux de route, prises de ris et manœuvres d'équipage." data-en="Coastal navigation, lights, reefing, and crew maneuvers.">Navigation côtière, feux de route, prises de ris et manœuvres d'équipage.</p>
             </div>
-            <span class="mt-4 inline-block text-xs font-extrabold text-slate-400" data-fr="○ En développement" data-en="○ In development">○ En développement</span>
           </div>
         </div>
 
-        <div class="bg-white rounded-3xl shadow-md border-2 border-blue-600 overflow-hidden flex flex-col">
-          <div class="img-placeholder h-36 flex items-center justify-center text-xs font-bold text-sky-800 p-2 text-center">VISUEL N3 (n3-avance.jpg)</div>
+        <div class="bg-white border border-brand-line rounded-2xl overflow-hidden flex flex-col">
+          <div class="img-placeholder h-32 flex items-center justify-center text-xs font-semibold text-slate-500">n3-avance.jpg</div>
           <div class="p-5 flex-grow flex flex-col justify-between">
             <div>
-              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-blue-100 text-blue-900">⚓⚓⚓ Niveau 3</span>
-              <h3 class="text-2xl text-blue-800 mt-2 mb-2" data-fr="Avancé" data-en="Advanced">Avancé</h3>
-              <p class="text-sm text-slate-600 font-semibold" data-fr="Météo marine, marées, courants, VHF et cas complexes du RIPAM/COLREGs." data-en="Marine weather, tides, currents, VHF radio, and complex COLREGs scenarios.">Météo marine, marées, courants, VHF et cas complexes du RIPAM/COLREGs.</p>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold text-brand-muted bg-brand-surface px-2.5 py-0.5 rounded-full" data-fr="Niveau 3" data-en="Level 3">Niveau 3</span>
+                <span class="text-[11px] text-slate-400" data-fr="À venir" data-en="Planned">À venir</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-brand-ink mb-1.5" data-fr="Avancé" data-en="Advanced">Avancé</h3>
+              <p class="text-sm text-brand-muted" data-fr="Météo marine, marées, courants, VHF et cas complexes COLREGs/RIPAM." data-en="Marine weather, tides, currents, VHF radio, and complex COLREGs.">Météo marine, marées, courants, VHF et cas complexes COLREGs/RIPAM.</p>
             </div>
-            <span class="mt-4 inline-block text-xs font-extrabold text-slate-400" data-fr="○ À venir" data-en="○ Coming later">○ À venir</span>
           </div>
         </div>
 
-        <div class="bg-white rounded-3xl shadow-md border-2 border-slate-700 overflow-hidden flex flex-col">
-          <div class="img-placeholder h-36 flex items-center justify-center text-xs font-bold text-sky-800 p-2 text-center">VISUEL N4 (n4-expert.jpg)</div>
+        <div class="bg-white border border-brand-line rounded-2xl overflow-hidden flex flex-col">
+          <div class="img-placeholder h-32 flex items-center justify-center text-xs font-semibold text-slate-500">n4-expert.jpg</div>
           <div class="p-5 flex-grow flex flex-col justify-between">
             <div>
-              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-slate-200 text-slate-900">⚓⚓⚓⚓ Niveau 4</span>
-              <h3 class="text-2xl text-slate-800 mt-2 mb-2" data-fr="Expert" data-en="Expert">Expert</h3>
-              <p class="text-sm text-slate-600 font-semibold" data-fr="Navigation hauturière, gestion de crise, signaux sonores et météo avancée." data-en="Offshore passage making, crisis management, sound signals, and advanced weather.">Navigation hauturière, gestion de crise, signaux sonores et météo avancée.</p>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold text-brand-muted bg-brand-surface px-2.5 py-0.5 rounded-full" data-fr="Niveau 4" data-en="Level 4">Niveau 4</span>
+                <span class="text-[11px] text-slate-400" data-fr="À venir" data-en="Planned">À venir</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-brand-ink mb-1.5" data-fr="Expert" data-en="Expert">Expert</h3>
+              <p class="text-sm text-brand-muted" data-fr="Navigation hauturière, gestion de crise, signaux sonores et météo avancée." data-en="Offshore passage making, crisis management, sound signals, and weather.">Navigation hauturière, gestion de crise, signaux sonores et météo avancée.</p>
             </div>
-            <span class="mt-4 inline-block text-xs font-extrabold text-slate-400" data-fr="○ À venir" data-en="○ Coming later">○ À venir</span>
           </div>
         </div>
       </div>
 
-      <!-- Les 6 thèmes -->
-      <div class="bg-white rounded-3xl p-8 border-2 border-sky-200 shadow-sm">
-        <h3 class="text-2xl text-sky-700 text-center mb-6" data-fr="Les 6 thèmes dans chaque boîte" data-en="The 6 themes in every deck">Les 6 thèmes dans chaque boîte</h3>
-        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4 text-center text-sm font-extrabold text-sky-900">
-          <div class="bg-sky-50 rounded-2xl p-4"><div class="text-2xl mb-1">🗼</div><span data-fr="Aides à la nav" data-en="Nav Aids">Aides à la nav</span></div>
-          <div class="bg-sky-50 rounded-2xl p-4"><div class="text-2xl mb-1">🚩</div><span data-fr="Règles" data-en="Rules">Règles</span></div>
-          <div class="bg-sky-50 rounded-2xl p-4"><div class="text-2xl mb-1">🧭</div><span data-fr="Navigation" data-en="Navigation">Navigation</span></div>
-          <div class="bg-sky-50 rounded-2xl p-4"><div class="text-2xl mb-1">☸️</div><span data-fr="Manœuvres" data-en="Maneuvers">Manœuvres</span></div>
-          <div class="bg-sky-50 rounded-2xl p-4"><div class="text-2xl mb-1">🛟</div><span data-fr="Sécurité" data-en="Safety">Sécurité</span></div>
-          <div class="bg-sky-50 rounded-2xl p-4"><div class="text-2xl mb-1">📖</div><span data-fr="Vocabulaire" data-en="Vocabulary">Vocabulaire</span></div>
+      <!-- 6 thèmes -->
+      <div class="bg-brand-surface border border-brand-line rounded-2xl p-8">
+        <h3 class="text-lg font-bold text-brand-ink text-center mb-6" data-fr="Les 6 thèmes abordés dans chaque boîte" data-en="6 themes in every deck">Les 6 thèmes abordés dans chaque boîte</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 text-center text-sm font-semibold text-brand-ink">
+          <div class="bg-white border border-brand-line rounded-xl py-3.5 px-2" data-fr="Aides à la nav" data-en="Nav Aids">Aides à la nav</div>
+          <div class="bg-white border border-brand-line rounded-xl py-3.5 px-2" data-fr="Règles" data-en="Rules">Règles</div>
+          <div class="bg-white border border-brand-line rounded-xl py-3.5 px-2" data-fr="Navigation" data-en="Navigation">Navigation</div>
+          <div class="bg-white border border-brand-line rounded-xl py-3.5 px-2" data-fr="Manœuvres" data-en="Maneuvers">Manœuvres</div>
+          <div class="bg-white border border-brand-line rounded-xl py-3.5 px-2" data-fr="Sécurité" data-en="Safety">Sécurité</div>
+          <div class="bg-white border border-brand-line rounded-xl py-3.5 px-2" data-fr="Vocabulaire" data-en="Vocabulary">Vocabulaire</div>
         </div>
       </div>
     </section>
 
     <!-- ================= PAGE 3 : À PROPOS ================= -->
-    <section id="apropos" class="page-section py-14 px-4 max-w-5xl mx-auto">
+    <section id="apropos" class="page-section py-16 px-5 max-w-4xl mx-auto">
       <div class="text-center mb-10">
-        <h2 class="text-4xl text-sky-700 mb-3" data-fr="À propos du projet" data-en="About the project">À propos du projet</h2>
-        <p class="text-slate-600 text-lg font-semibold" data-fr="Cette page sera complétée prochainement avec l'histoire du créateur et des coulisses." data-en="This page will be updated soon with the creator's story and behind-the-scenes photos.">Cette page sera complétée prochainement avec l'histoire du créateur et des coulisses.</p>
+        <span class="text-xs font-bold uppercase tracking-wider text-brand mb-2 block" data-fr="Cap-Diamant Studio" data-en="Cap-Diamant Studio">Cap-Diamant Studio</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-brand-ink mb-3" data-fr="À propos" data-en="About">À propos</h2>
+        <p class="text-brand-muted text-lg" data-fr="Cette section sera complétée prochainement avec l'histoire du créateur et les coulisses du projet." data-en="This section will be updated soon with the creator's story and behind-the-scenes photos.">Cette section sera complétée prochainement avec l'histoire du créateur et les coulisses du projet.</p>
       </div>
-      <div class="img-placeholder rounded-3xl h-72 flex items-center justify-center text-sky-800 font-bold text-sm p-6 text-center mb-8">
-        <span data-fr="VISUEL : Votre photo en mer / histoire du projet (auteur.jpg)" data-en="IMAGE: Your photo at sea / project story (author.jpg)">VISUEL : Votre photo en mer / histoire du projet (auteur.jpg)</span>
+      <div class="img-placeholder rounded-2xl h-72 flex items-center justify-center text-slate-500 text-sm font-semibold p-6 text-center">
+        <span data-fr="VISUEL : Votre photo en mer (auteur.jpg)" data-en="IMAGE: Your photo at sea (author.jpg)">VISUEL : Votre photo en mer (auteur.jpg)</span>
       </div>
     </section>
 
     <!-- ================= PAGE 4 : ABONNEZ-VOUS / CONTACT ================= -->
-    <section id="contact" class="page-section py-14 px-4 max-w-4xl mx-auto">
-      <div class="bg-white border-2 border-sky-300 rounded-3xl p-8 sm:p-12 shadow-lg text-center">
-        <span class="inline-block bg-orange-100 text-orange-700 text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-4"
-              data-fr="Infolettre & Lancement" data-en="Newsletter & Waitlist">Infolettre & Lancement</span>
-        <h2 class="text-4xl text-sky-700 mb-4"
-            data-fr="Abonnez-vous pour ne rien rater !"
-            data-en="Subscribe to stay in the loop!">
-          Abonnez-vous pour ne rien rater !
-        </h2>
-        <p class="text-slate-600 text-lg font-semibold max-w-xl mx-auto mb-8"
-           data-fr="Dites-nous ce qui vous intéresse pour recevoir uniquement les nouvelles pertinentes."
-           data-en="The English edition isn't out yet! Let us know what interests you to get notified when it launches.">
-          Dites-nous ce qui vous intéresse pour recevoir uniquement les nouvelles pertinentes.
-        </p>
+    <section id="contact" class="page-section py-16 px-5 max-w-2xl mx-auto">
+      <div class="bg-white border border-brand-line rounded-2xl p-8 sm:p-10 shadow-sm">
+        <div class="text-center mb-8">
+          <span class="inline-block bg-brand-light text-brand-dark text-xs font-semibold px-3 py-1 rounded-full mb-3"
+                data-fr="Infolettre" data-en="Waitlist">Infolettre</span>
+          <h2 class="text-3xl font-extrabold tracking-tight text-brand-ink mb-3"
+              data-fr="Abonnez-vous au lancement"
+              data-en="Subscribe for launch updates">
+            Abonnez-vous au lancement
+          </h2>
+          <p class="text-brand-muted text-sm sm:text-base"
+             data-fr="Sélectionnez ce qui vous intéresse pour recevoir uniquement les nouvelles pertinentes."
+             data-en="The English edition isn't out yet. Pick your interests below to get notified first.">
+            Sélectionnez ce qui vous intéresse pour recevoir uniquement les nouvelles pertinentes.
+          </p>
+        </div>
 
-        <!-- Formulaire prêt à connecter à Brevo -->
-        <form onsubmit="event.preventDefault(); document.getElementById('formMsg').classList.remove('hidden');" class="max-w-md mx-auto text-left space-y-4 mb-6">
-          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 space-y-2 text-sm font-bold text-slate-700">
-            <p class="text-xs uppercase text-sky-700 mb-2" data-fr="Qu'est-ce qui vous intéresse ?" data-en="What are you interested in?">Qu'est-ce qui vous intéresse ?</p>
-            <label class="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" name="interet" value="laruche-fr" class="accent-sky-600 w-4 h-4" checked>
+        <!-- Formulaire prêt à être connecté à MailerLite, Sender ou Formspree -->
+        <form onsubmit="event.preventDefault(); document.getElementById('formMsg').classList.remove('hidden');" class="space-y-5">
+          <div class="bg-brand-surface border border-brand-line rounded-xl p-4 space-y-2.5 text-sm font-medium text-brand-ink">
+            <p class="text-xs font-bold uppercase tracking-wider text-brand-muted mb-1" data-fr="Centres d'intérêt" data-en="Interests">Centres d'intérêt</p>
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="checkbox" name="interet" value="laruche-fr" class="accent-brand w-4 h-4" checked>
               <span data-fr="Lancement sur La Ruche (Édition FR)" data-en="La Ruche launch (French Edition)">Lancement sur La Ruche (Édition FR)</span>
             </label>
-            <label class="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" name="interet" value="version-en" class="accent-sky-600 w-4 h-4">
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="checkbox" name="interet" value="version-en" class="accent-brand w-4 h-4">
               <span data-fr="Version anglaise (à venir)" data-en="English Edition (notify me when ready)">Version anglaise (à venir)</span>
             </label>
-            <label class="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" name="interet" value="niveaux-2-4" class="accent-sky-600 w-4 h-4">
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="checkbox" name="interet" value="niveaux-2-4" class="accent-brand w-4 h-4">
               <span data-fr="Niveaux 2, 3 et 4 (Intermédiaire à Expert)" data-en="Levels 2, 3 & 4 (Intermediate to Expert)">Niveaux 2, 3 et 4 (Intermédiaire à Expert)</span>
             </label>
           </div>
 
           <div class="flex flex-col sm:flex-row gap-3">
-            <input type="email" required placeholder="votre-email@exemple.com"
-                   class="flex-grow px-4 py-3 rounded-2xl border-2 border-sky-200 focus:border-sky-500 focus:outline-none font-semibold" />
+            <input type="email" required placeholder="nom@exemple.com"
+                   class="flex-grow px-4 py-3 rounded-xl border border-brand-line focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none text-sm" />
             <button type="submit"
-                    class="bg-orange-500 hover:bg-orange-600 text-white font-extrabold px-6 py-3 rounded-2xl shadow transition"
-                    data-fr="Je m'inscris" data-en="Notify me">
-              Je m'inscris
+                    class="bg-brand hover:bg-brand-dark text-white font-semibold text-sm px-6 py-3 rounded-xl transition shrink-0"
+                    data-fr="S'inscrire" data-en="Notify me">
+              S'inscrire
             </button>
           </div>
         </form>
 
-        <p id="formMsg" class="hidden text-sm font-bold text-teal-600 mb-6"
-           data-fr="Merci ! (Remplacez la balise <form> par le code d'intégration Brevo pour collecter ces réponses.)"
-           data-en="Thanks! (Replace this <form> tag with your Brevo embed code to collect emails and interests.)">
-          Merci ! (Remplacez la balise &lt;form&gt; par le code d'intégration Brevo pour collecter ces réponses.)
+        <p id="formMsg" class="hidden text-center text-sm font-semibold text-brand mt-4"
+           data-fr="Merci ! (Remplacez la balise <form> par le code d'intégration de MailerLite, Sender ou Formspree.)"
+           data-en="Thanks! (Replace this <form> tag with your MailerLite, Sender, or Formspree embed code.)">
+          Merci ! (Remplacez la balise &lt;form&gt; par le code d'intégration de MailerLite, Sender ou Formspree.)
         </p>
 
-        <div class="pt-6 border-t border-sky-100 text-sm font-bold text-slate-500">
-          <span data-fr="Une question ? Écrivez-nous :" data-en="Questions? Email us:">Une question ? Écrivez-nous :</span>
-          <a href="mailto:bonjour@memo-voile.com" class="text-sky-600 underline hover:text-orange-600 ml-1">bonjour@memo-voile.com</a>
+        <div class="mt-8 pt-6 border-t border-brand-line text-center text-xs font-medium text-brand-muted">
+          <span data-fr="Une question ?" data-en="Questions?">Une question ?</span>
+          <a href="mailto:bonjour@memo-voile.com" class="text-brand-ink underline hover:text-brand ml-1">bonjour@memo-voile.com</a>
         </div>
       </div>
     </section>
 
   </main>
 
-  <footer class="bg-sky-900 text-sky-200 text-sm py-6 px-4 text-center font-semibold mt-12">
+  <footer class="bg-brand-ink text-slate-400 text-xs py-8 px-5 text-center mt-12">
     <p>© 2026 Mémo-Voile — Cap-Diamant Studio. <span data-fr="Conçu au Québec." data-en="Designed in Quebec.">Conçu au Québec.</span></p>
   </footer>
 
@@ -420,11 +480,11 @@
       document.getElementById(pageId).classList.add('active');
       document.querySelectorAll('.nav-btn').forEach(btn => {
         if (btn.dataset.target === pageId) {
-          btn.classList.add('bg-sky-100', 'text-sky-700');
-          btn.classList.remove('text-slate-600');
+          btn.classList.add('bg-brand-surface', 'text-brand-ink');
+          btn.classList.remove('text-brand-muted');
         } else {
-          btn.classList.remove('bg-sky-100', 'text-sky-700');
-          btn.classList.add('text-slate-600');
+          btn.classList.remove('bg-brand-surface', 'text-brand-ink');
+          btn.classList.add('text-brand-muted');
         }
       });
       document.getElementById('mobileMenu').classList.add('hidden');
