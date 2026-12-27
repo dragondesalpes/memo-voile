@@ -75,14 +75,33 @@
         <button onclick="showPage('contact')" class="nav-btn px-3.5 py-2 rounded-lg hover:text-brand-ink hover:bg-brand-surface transition" data-target="contact" data-fr-ca="Abonnez-vous" data-en-ca="Subscribe" data-fr-fr="Abonnez-vous">Abonnez-vous</button>
       </nav>
 
-      <!-- Actions droite : Sélecteur 3 langues + La Ruche + Menu mobile -->
+      <!-- Actions droite : Sélecteur 3 langues avec vrais drapeaux SVG + La Ruche + Menu mobile -->
       <div class="flex items-center gap-2">
-        <select id="langSelect" aria-label="Langue / Language"
-                class="text-xs font-bold px-2.5 py-1.5 rounded-lg border border-brand-line bg-white text-brand-ink hover:border-slate-300 focus:outline-none focus:border-brand cursor-pointer">
-          <option value="fr-ca">🇨🇦 FR</option>
-          <option value="en-ca">🇨🇦 EN</option>
-          <option value="fr-fr">🇫🇷 FR</option>
-        </select>
+        <div class="relative" id="langDropdownWrapper">
+          <button id="langBtn" onclick="toggleLangMenu()" aria-label="Langue / Language"
+                  class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1.5 rounded-lg border border-brand-line bg-white text-brand-ink hover:border-slate-300 transition">
+            <img id="currentFlag" src="https://flagcdn.com/w20/ca.png" alt="CA" class="w-4 h-auto rounded-[2px]">
+            <span id="currentLangLabel">FR</span>
+            <svg class="w-3.5 h-3.5 text-brand-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div id="langMenu" class="hidden absolute right-0 mt-1.5 w-36 bg-white border border-brand-line rounded-xl shadow-lg py-1 z-50">
+            <button onclick="setLanguage('fr-ca')" class="w-full px-3 py-2 text-left text-xs font-semibold text-brand-ink hover:bg-brand-surface flex items-center gap-2">
+              <img src="https://flagcdn.com/w20/ca.png" alt="Canada" class="w-4 h-auto rounded-[2px]">
+              <span>FR (Canada)</span>
+            </button>
+            <button onclick="setLanguage('en-ca')" class="w-full px-3 py-2 text-left text-xs font-semibold text-brand-ink hover:bg-brand-surface flex items-center gap-2">
+              <img src="https://flagcdn.com/w20/ca.png" alt="Canada" class="w-4 h-auto rounded-[2px]">
+              <span>EN (Canada)</span>
+            </button>
+            <button onclick="setLanguage('fr-fr')" class="w-full px-3 py-2 text-left text-xs font-semibold text-brand-ink hover:bg-brand-surface flex items-center gap-2">
+              <img src="https://flagcdn.com/w20/fr.png" alt="France" class="w-4 h-auto rounded-[2px]">
+              <span>FR (France)</span>
+            </button>
+          </div>
+        </div>
+
         <a href="https://laruchequebec.com" target="_blank" rel="noopener"
            class="hidden sm:inline-flex items-center bg-brand-ink hover:bg-black text-white text-sm font-semibold px-4 py-2 rounded-full transition"
            data-fr-ca="La Ruche" data-en-ca="La Ruche" data-fr-fr="La Ruche">La Ruche</a>
@@ -110,10 +129,10 @@
   <!-- BANNIÈRE D'ALERTE ORANGE (visible sur les 3 langues) -->
   <div id="alertBanner" class="bg-orange-100 border-b border-orange-300 text-orange-900 text-center text-xs sm:text-sm font-semibold py-2.5 px-4">
     <span id="alertText"
-          data-fr-ca="🇨🇦 Le jeu n'est pas encore disponible au Canada (lancement prévu en mars 2027 sur La Ruche)."
-          data-en-ca="🇨🇦 The English edition is not available yet (expected late 2027)."
-          data-fr-fr="🇫🇷 Le jeu n'est pas encore disponible en France (disponibilité prévue en 2028).">
-      🇨🇦 Le jeu n'est pas encore disponible au Canada (lancement prévu en mars 2027 sur La Ruche).
+          data-fr-ca="Le jeu n'est pas encore disponible au Canada (lancement prévu en mars 2027 sur La Ruche)."
+          data-en-ca="The English edition is not available yet (expected late 2027)."
+          data-fr-fr="Le jeu n'est pas encore disponible en France (disponibilité prévue en 2028).">
+      Le jeu n'est pas encore disponible au Canada (lancement prévu en mars 2027 sur La Ruche).
     </span>
     <button onclick="showPage('contact')"
             class="underline font-bold hover:text-orange-700 ml-1"
@@ -170,10 +189,14 @@
             </p>
           </div>
 
-          <div class="img-placeholder rounded-2xl h-72 sm:h-96 flex flex-col items-center justify-center text-slate-500 p-6 text-center">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Emplacement visuel</span>
-            <p class="font-semibold text-sm text-brand-ink">hero-boite.jpg</p>
-            <p class="text-xs text-slate-400 mt-1" data-fr-ca="Format paysage 16:9 — Boîte + cartes" data-en-ca="Landscape 16:9 — Box + cards" data-fr-fr="Format paysage 16:9 — Boîte + cartes">Format paysage 16:9 — Boîte + cartes</p>
+          <div class="rounded-2xl overflow-hidden h-72 sm:h-96 img-placeholder relative flex items-center justify-center">
+            <img src="hero-boite.jpeg" alt="Boîte et cartes Mémo-Voile" class="w-full h-full object-cover"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="hidden flex-col items-center justify-center text-slate-500 p-6 text-center">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Emplacement visuel</span>
+              <p class="font-semibold text-sm text-brand-ink">hero-boite.jpeg</p>
+              <p class="text-xs text-slate-400 mt-1">Format paysage 16:9</p>
+            </div>
           </div>
         </div>
       </div>
@@ -200,7 +223,7 @@
         </div>
       </div>
 
-      <!-- Exemple interactif (FORMAT PAYSAGE : ex1_A / ex1_B) -->
+      <!-- Exemple interactif (FORMAT PAYSAGE : ex1_A.jpeg / ex1_B.jpeg + table.jpeg) -->
       <div class="max-w-6xl mx-auto py-20 px-5 grid md:grid-cols-2 gap-12 items-center">
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-brand mb-2 block" data-fr-ca="Comment ça fonctionne" data-en-ca="How it works" data-fr-fr="Comment ça fonctionne">Comment ça fonctionne</span>
@@ -211,28 +234,34 @@
              data-fr-fr="Au recto, une situation illustrée à deviner. Au verso, la réponse claire et un moyen mnémotechnique pour retenir durablement.">
             Au recto, une situation illustrée à deviner. Au verso, la réponse claire et un moyen mnémotechnique pour retenir durablement.
           </p>
-          <div class="img-placeholder rounded-xl h-32 flex items-center justify-center text-slate-500 text-xs font-semibold p-4 text-center">
-            <span data-fr-ca="table.jpeg — Cartes sur la table" data-en-ca="table.jpeg — Cartes sur la table" data-fr-fr="table.jpeg — Cartes sur la table">table.jpeg — Cartes sur la table</span>
+          <div class="rounded-xl overflow-hidden h-40 img-placeholder flex items-center justify-center">
+            <img src="table.jpeg" alt="Cartes Mémo-Voile sur une table" class="w-full h-full object-cover"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <span class="hidden text-slate-500 text-xs font-semibold p-4 text-center">table.jpeg — Cartes sur une table</span>
           </div>
         </div>
 
         <div class="flex justify-center">
           <div class="flip-card w-full max-w-md h-64 cursor-pointer" onclick="this.classList.toggle('flipped')">
             <div class="flip-card-inner relative w-full h-full">
-              <!-- Recto ex1_A -->
-              <div class="flip-face absolute inset-0 bg-white border border-brand-line rounded-2xl shadow-sm hover:shadow-md transition p-4 flex flex-col justify-between">
-                <div class="img-placeholder rounded-xl flex-grow flex items-center justify-center text-slate-500 text-xs font-semibold p-2 text-center">
-                  ex1_A.jpg (Recto paysage)
+              <!-- Recto ex1_A.jpeg -->
+              <div class="flip-face absolute inset-0 bg-white border border-brand-line rounded-2xl shadow-sm hover:shadow-md transition p-3.5 flex flex-col justify-between">
+                <div class="rounded-xl overflow-hidden flex-grow img-placeholder flex items-center justify-center">
+                  <img src="ex1_A.jpeg" alt="Exemple 1 Recto" class="w-full h-full object-contain"
+                       onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                  <span class="hidden text-slate-500 text-xs font-semibold p-2 text-center">ex1_A.jpeg</span>
                 </div>
                 <div class="flex items-center justify-between pt-2.5">
                   <span class="text-[11px] font-semibold text-brand-dark bg-brand-light px-2.5 py-0.5 rounded-full" data-fr-ca="Exemple 1 • Recto" data-en-ca="Sample 1 • Front" data-fr-fr="Exemple 1 • Recto">Exemple 1 • Recto</span>
                   <span class="text-xs font-semibold text-brand" data-fr-ca="Cliquer pour retourner →" data-en-ca="Click to flip →" data-fr-fr="Cliquer pour retourner →">Cliquer pour retourner →</span>
                 </div>
               </div>
-              <!-- Verso ex1_B -->
-              <div class="flip-face flip-back absolute inset-0 bg-brand-ink text-white rounded-2xl shadow-md p-4 flex flex-col justify-between">
-                <div class="img-placeholder rounded-xl flex-grow flex items-center justify-center text-slate-600 text-xs font-semibold p-2 text-center">
-                  ex1_B.jpg (Verso / Réponse)
+              <!-- Verso ex1_B.jpeg -->
+              <div class="flip-face flip-back absolute inset-0 bg-brand-ink text-white rounded-2xl shadow-md p-3.5 flex flex-col justify-between">
+                <div class="rounded-xl overflow-hidden flex-grow bg-slate-800 flex items-center justify-center">
+                  <img src="ex1_B.jpeg" alt="Exemple 1 Verso" class="w-full h-full object-contain"
+                       onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                  <span class="hidden text-slate-400 text-xs font-semibold p-2 text-center">ex1_B.jpeg</span>
                 </div>
                 <div class="flex items-center justify-between pt-2.5">
                   <span class="text-[11px] font-semibold bg-white/15 px-2.5 py-0.5 rounded-full" data-fr-ca="Exemple 1 • Réponse" data-en-ca="Sample 1 • Answer" data-fr-fr="Exemple 1 • Réponse">Exemple 1 • Réponse</span>
@@ -244,7 +273,7 @@
         </div>
       </div>
 
-      <!-- FRISE TEMPORELLE MISE À JOUR -->
+      <!-- FRISE TEMPORELLE -->
       <div class="bg-brand-surface border-t border-brand-line py-20 px-5">
         <div class="max-w-6xl mx-auto">
           <div class="text-center mb-12">
@@ -305,7 +334,7 @@
         </p>
       </div>
 
-      <!-- 3 EXEMPLES DE CARTES INTERACTIVES (FORMAT PAYSAGE : ex1_A/B, ex2_A/B, ex3_A/B) -->
+      <!-- 3 EXEMPLES DE CARTES INTERACTIVES (FORMAT PAYSAGE : ex1_A/B, ex2_A/B, ex3_A/B .jpeg) -->
       <div class="mb-16">
         <h3 class="text-lg font-bold text-brand-ink mb-5" data-fr-ca="Aperçu interactif (cliquez sur une carte pour voir la réponse)" data-en-ca="Interactive preview (click a card to see the answer)" data-fr-fr="Aperçu interactif (cliquez sur une carte pour voir la réponse)">Aperçu interactif (cliquez sur une carte pour voir la réponse)</h3>
         <div class="grid md:grid-cols-3 gap-6">
@@ -313,14 +342,22 @@
           <div class="flip-card w-full h-56 cursor-pointer" onclick="this.classList.toggle('flipped')">
             <div class="flip-card-inner relative w-full h-full">
               <div class="flip-face absolute inset-0 bg-white border border-brand-line rounded-2xl shadow-sm hover:shadow-md transition p-3.5 flex flex-col justify-between">
-                <div class="img-placeholder rounded-xl flex-grow flex items-center justify-center text-slate-500 text-xs font-semibold">ex1_A.jpg</div>
+                <div class="rounded-xl overflow-hidden flex-grow img-placeholder flex items-center justify-center">
+                  <img src="ex1_A.jpeg" alt="Exemple 1 Recto" class="w-full h-full object-contain"
+                       onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                  <span class="hidden text-slate-500 text-xs font-semibold">ex1_A.jpeg</span>
+                </div>
                 <div class="flex items-center justify-between pt-2">
                   <span class="text-[10px] font-bold uppercase text-brand-dark bg-brand-light px-2 py-0.5 rounded-full" data-fr-ca="Exemple 1 • Recto" data-en-ca="Sample 1 • Front" data-fr-fr="Exemple 1 • Recto">Exemple 1 • Recto</span>
                   <span class="text-[11px] font-semibold text-brand" data-fr-ca="Voir la réponse →" data-en-ca="Flip for answer →" data-fr-fr="Voir la réponse →">Voir la réponse →</span>
                 </div>
               </div>
               <div class="flip-face flip-back absolute inset-0 bg-brand-ink text-white rounded-2xl p-3.5 flex flex-col justify-between">
-                <div class="img-placeholder rounded-xl flex-grow flex items-center justify-center text-slate-600 text-xs font-semibold">ex1_B.jpg</div>
+                <div class="rounded-xl overflow-hidden flex-grow bg-slate-800 flex items-center justify-center">
+                  <img src="ex1_B.jpeg" alt="Exemple 1 Verso" class="w-full h-full object-contain"
+                       onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                  <span class="hidden text-slate-400 text-xs font-semibold">ex1_B.jpeg</span>
+                </div>
                 <div class="flex items-center justify-between pt-2">
                   <span class="text-[10px] font-bold uppercase bg-white/15 px-2 py-0.5 rounded-full" data-fr-ca="Exemple 1 • Réponse" data-en-ca="Sample 1 • Answer" data-fr-fr="Exemple 1 • Réponse">Exemple 1 • Réponse</span>
                   <span class="text-[11px] text-slate-300" data-fr-ca="← Retour" data-en-ca="← Back" data-fr-fr="← Retour">← Retour</span>
@@ -333,14 +370,22 @@
           <div class="flip-card w-full h-56 cursor-pointer" onclick="this.classList.toggle('flipped')">
             <div class="flip-card-inner relative w-full h-full">
               <div class="flip-face absolute inset-0 bg-white border border-brand-line rounded-2xl shadow-sm hover:shadow-md transition p-3.5 flex flex-col justify-between">
-                <div class="img-placeholder rounded-xl flex-grow flex items-center justify-center text-slate-500 text-xs font-semibold">ex2_A.jpg</div>
+                <div class="rounded-xl overflow-hidden flex-grow img-placeholder flex items-center justify-center">
+                  <img src="ex2_A.jpeg" alt="Exemple 2 Recto" class="w-full h-full object-contain"
+                       onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                  <span class="hidden text-slate-500 text-xs font-semibold">ex2_A.jpeg</span>
+                </div>
                 <div class="flex items-center justify-between pt-2">
                   <span class="text-[10px] font-bold uppercase text-brand-dark bg-brand-light px-2 py-0.5 rounded-full" data-fr-ca="Exemple 2 • Recto" data-en-ca="Sample 2 • Front" data-fr-fr="Exemple 2 • Recto">Exemple 2 • Recto</span>
                   <span class="text-[11px] font-semibold text-brand" data-fr-ca="Voir la réponse →" data-en-ca="Flip for answer →" data-fr-fr="Voir la réponse →">Voir la réponse →</span>
                 </div>
               </div>
               <div class="flip-face flip-back absolute inset-0 bg-brand-ink text-white rounded-2xl p-3.5 flex flex-col justify-between">
-                <div class="img-placeholder rounded-xl flex-grow flex items-center justify-center text-slate-600 text-xs font-semibold">ex2_B.jpg</div>
+                <div class="rounded-xl overflow-hidden flex-grow bg-slate-800 flex items-center justify-center">
+                  <img src="ex2_B.jpeg" alt="Exemple 2 Verso" class="w-full h-full object-contain"
+                       onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                  <span class="hidden text-slate-400 text-xs font-semibold">ex2_B.jpeg</span>
+                </div>
                 <div class="flex items-center justify-between pt-2">
                   <span class="text-[10px] font-bold uppercase bg-white/15 px-2 py-0.5 rounded-full" data-fr-ca="Exemple 2 • Réponse" data-en-ca="Sample 2 • Answer" data-fr-fr="Exemple 2 • Réponse">Exemple 2 • Réponse</span>
                   <span class="text-[11px] text-slate-300" data-fr-ca="← Retour" data-en-ca="← Back" data-fr-fr="← Retour">← Retour</span>
@@ -353,14 +398,22 @@
           <div class="flip-card w-full h-56 cursor-pointer" onclick="this.classList.toggle('flipped')">
             <div class="flip-card-inner relative w-full h-full">
               <div class="flip-face absolute inset-0 bg-white border border-brand-line rounded-2xl shadow-sm hover:shadow-md transition p-3.5 flex flex-col justify-between">
-                <div class="img-placeholder rounded-xl flex-grow flex items-center justify-center text-slate-500 text-xs font-semibold">ex3_A.jpg</div>
+                <div class="rounded-xl overflow-hidden flex-grow img-placeholder flex items-center justify-center">
+                  <img src="ex3_A.jpeg" alt="Exemple 3 Recto" class="w-full h-full object-contain"
+                       onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                  <span class="hidden text-slate-500 text-xs font-semibold">ex3_A.jpeg</span>
+                </div>
                 <div class="flex items-center justify-between pt-2">
                   <span class="text-[10px] font-bold uppercase text-brand-dark bg-brand-light px-2 py-0.5 rounded-full" data-fr-ca="Exemple 3 • Recto" data-en-ca="Sample 3 • Front" data-fr-fr="Exemple 3 • Recto">Exemple 3 • Recto</span>
                   <span class="text-[11px] font-semibold text-brand" data-fr-ca="Voir la réponse →" data-en-ca="Flip for answer →" data-fr-fr="Voir la réponse →">Voir la réponse →</span>
                 </div>
               </div>
               <div class="flip-face flip-back absolute inset-0 bg-brand-ink text-white rounded-2xl p-3.5 flex flex-col justify-between">
-                <div class="img-placeholder rounded-xl flex-grow flex items-center justify-center text-slate-600 text-xs font-semibold">ex3_B.jpg</div>
+                <div class="rounded-xl overflow-hidden flex-grow bg-slate-800 flex items-center justify-center">
+                  <img src="ex3_B.jpeg" alt="Exemple 3 Verso" class="w-full h-full object-contain"
+                       onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                  <span class="hidden text-slate-400 text-xs font-semibold">ex3_B.jpeg</span>
+                </div>
                 <div class="flex items-center justify-between pt-2">
                   <span class="text-[10px] font-bold uppercase bg-white/15 px-2 py-0.5 rounded-full" data-fr-ca="Exemple 3 • Réponse" data-en-ca="Sample 3 • Answer" data-fr-fr="Exemple 3 • Réponse">Exemple 3 • Réponse</span>
                   <span class="text-[11px] text-slate-300" data-fr-ca="← Retour" data-en-ca="← Back" data-fr-fr="← Retour">← Retour</span>
@@ -371,10 +424,14 @@
         </div>
       </div>
 
-      <!-- 4 niveaux (box_lvl1.jpg ... box_lvl4.jpg) -->
+      <!-- 4 niveaux (box_lvl1.jpeg ... box_lvl4.jpeg) -->
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
         <div class="bg-white border border-brand-line rounded-2xl overflow-hidden flex flex-col">
-          <div class="img-placeholder h-36 flex items-center justify-center text-xs font-semibold text-slate-500">box_lvl1.jpeg</div>
+          <div class="h-44 img-placeholder flex items-center justify-center overflow-hidden bg-white p-2">
+            <img src="box_lvl1.jpeg" alt="Boîte Niveau 1 Débutant" class="w-full h-full object-contain"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <span class="hidden text-xs font-semibold text-slate-500">box_lvl1.jpeg</span>
+          </div>
           <div class="p-5 flex-grow flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-2">
@@ -388,7 +445,11 @@
         </div>
 
         <div class="bg-white border border-brand-line rounded-2xl overflow-hidden flex flex-col">
-          <div class="img-placeholder h-36 flex items-center justify-center text-xs font-semibold text-slate-500">box_lvl2.jpeg</div>
+          <div class="h-44 img-placeholder flex items-center justify-center overflow-hidden bg-white p-2">
+            <img src="box_lvl2.jpeg" alt="Boîte Niveau 2 Intermédiaire" class="w-full h-full object-contain"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <span class="hidden text-xs font-semibold text-slate-500">box_lvl2.jpeg</span>
+          </div>
           <div class="p-5 flex-grow flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-2">
@@ -402,7 +463,11 @@
         </div>
 
         <div class="bg-white border border-brand-line rounded-2xl overflow-hidden flex flex-col">
-          <div class="img-placeholder h-36 flex items-center justify-center text-xs font-semibold text-slate-500">box_lvl3.jpeg</div>
+          <div class="h-44 img-placeholder flex items-center justify-center overflow-hidden bg-white p-2">
+            <img src="box_lvl3.jpeg" alt="Boîte Niveau 3 Avancé" class="w-full h-full object-contain"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <span class="hidden text-xs font-semibold text-slate-500">box_lvl3.jpeg</span>
+          </div>
           <div class="p-5 flex-grow flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-2">
@@ -416,7 +481,11 @@
         </div>
 
         <div class="bg-white border border-brand-line rounded-2xl overflow-hidden flex flex-col">
-          <div class="img-placeholder h-36 flex items-center justify-center text-xs font-semibold text-slate-500">box_lvl4.jpeg</div>
+          <div class="h-44 img-placeholder flex items-center justify-center overflow-hidden bg-white p-2">
+            <img src="box_lvl4.jpeg" alt="Boîte Niveau 4 Expert" class="w-full h-full object-contain"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <span class="hidden text-xs font-semibold text-slate-500">box_lvl4.jpeg</span>
+          </div>
           <div class="p-5 flex-grow flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-2">
@@ -451,8 +520,10 @@
         <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-brand-ink mb-3" data-fr-ca="À propos" data-en-ca="About" data-fr-fr="À propos">À propos</h2>
         <p class="text-brand-muted text-lg" data-fr-ca="Cette section sera complétée prochainement avec l'histoire du créateur et les coulisses du projet." data-en-ca="This section will be updated soon with the creator's story and behind-the-scenes photos." data-fr-fr="Cette section sera complétée prochainement avec l'histoire du créateur et les coulisses du projet.">Cette section sera complétée prochainement avec l'histoire du créateur et les coulisses du projet.</p>
       </div>
-      <div class="img-placeholder rounded-2xl h-72 flex items-center justify-center text-slate-500 text-sm font-semibold p-6 text-center">
-        <span data-fr-ca="auteur.jpg — Votre photo en mer" data-en-ca="author.jpg — Your photo at sea" data-fr-fr="auteur.jpg — Votre photo en mer">auteur.jpg — Votre photo en mer</span>
+      <div class="rounded-2xl overflow-hidden h-72 img-placeholder flex items-center justify-center">
+        <img src="auteur.jpeg" alt="Créateur de Mémo-Voile en mer" class="w-full h-full object-cover"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <span class="hidden text-slate-500 text-sm font-semibold p-6 text-center">auteur.jpeg — Votre photo en mer</span>
       </div>
     </section>
 
@@ -481,15 +552,18 @@
             <p class="text-xs font-bold uppercase tracking-wider text-brand-muted mb-1" data-fr-ca="Centres d'intérêt" data-en-ca="Interests" data-fr-fr="Centres d'intérêt">Centres d'intérêt</p>
             <label class="flex items-center gap-2.5 cursor-pointer">
               <input type="checkbox" name="interet" value="laruche-fr-ca" class="accent-brand w-4 h-4" checked>
-              <span data-fr-ca="🇨🇦 Lancement Canada sur La Ruche (mars 2027)" data-en-ca="🇨🇦 Canada launch on La Ruche (March 2027)" data-fr-fr="🇨🇦 Lancement Canada sur La Ruche (mars 2027)">🇨🇦 Lancement Canada sur La Ruche (mars 2027)</span>
+              <img src="https://flagcdn.com/w20/ca.png" alt="CA" class="w-4 h-auto rounded-[2px]">
+              <span data-fr-ca="Lancement Canada sur La Ruche (mars 2027)" data-en-ca="Canada launch on La Ruche (March 2027)" data-fr-fr="Lancement Canada sur La Ruche (mars 2027)">Lancement Canada sur La Ruche (mars 2027)</span>
             </label>
             <label class="flex items-center gap-2.5 cursor-pointer">
               <input type="checkbox" name="interet" value="version-en-ca" class="accent-brand w-4 h-4">
-              <span data-fr-ca="🇨🇦 Version anglaise (fin 2027)" data-en-ca="🇨🇦 English Edition (late 2027)" data-fr-fr="🇨🇦 Version anglaise (fin 2027)">🇨🇦 Version anglaise (fin 2027)</span>
+              <img src="https://flagcdn.com/w20/ca.png" alt="CA" class="w-4 h-auto rounded-[2px]">
+              <span data-fr-ca="Version anglaise (fin 2027)" data-en-ca="English Edition (late 2027)" data-fr-fr="Version anglaise (fin 2027)">Version anglaise (fin 2027)</span>
             </label>
             <label class="flex items-center gap-2.5 cursor-pointer">
               <input type="checkbox" name="interet" value="france-2028" class="accent-brand w-4 h-4">
-              <span data-fr-ca="🇫🇷 Disponibilité en France (2028)" data-en-ca="🇫🇷 Availability in France (2028)" data-fr-fr="🇫🇷 Disponibilité en France (2028)">🇫🇷 Disponibilité en France (2028)</span>
+              <img src="https://flagcdn.com/w20/fr.png" alt="FR" class="w-4 h-auto rounded-[2px]">
+              <span data-fr-ca="Disponibilité en France (2028)" data-en-ca="Availability in France (2028)" data-fr-fr="Disponibilité en France (2028)">Disponibilité en France (2028)</span>
             </label>
             <label class="flex items-center gap-2.5 cursor-pointer">
               <input type="checkbox" name="interet" value="niveaux-2-4" class="accent-brand w-4 h-4">
@@ -544,6 +618,18 @@
       document.getElementById('mobileMenu').classList.toggle('hidden');
     }
 
+    function toggleLangMenu() {
+      document.getElementById('langMenu').classList.toggle('hidden');
+    }
+
+    // Fermer le menu de langue si on clique ailleurs
+    document.addEventListener('click', (e) => {
+      const wrapper = document.getElementById('langDropdownWrapper');
+      if (wrapper && !wrapper.contains(e.target)) {
+        document.getElementById('langMenu').classList.add('hidden');
+      }
+    });
+
     function showPage(pageId) {
       document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
       document.getElementById(pageId).classList.add('active');
@@ -560,14 +646,22 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    const langSelect = document.getElementById('langSelect');
-    langSelect.addEventListener('change', (e) => {
-      const lang = e.target.value; // 'fr-ca', 'en-ca', 'fr-fr'
-      document.documentElement.lang = lang === 'en-ca' ? 'en-CA' : (lang === 'fr-fr' ? 'fr-FR' : 'fr-CA');
+    const langConfig = {
+      'fr-ca': { flag: 'https://flagcdn.com/w20/ca.png', label: 'FR', htmlLang: 'fr-CA' },
+      'en-ca': { flag: 'https://flagcdn.com/w20/ca.png', label: 'EN', htmlLang: 'en-CA' },
+      'fr-fr': { flag: 'https://flagcdn.com/w20/fr.png', label: 'FR', htmlLang: 'fr-FR' }
+    };
+
+    function setLanguage(lang) {
+      const cfg = langConfig[lang];
+      document.getElementById('currentFlag').src = cfg.flag;
+      document.getElementById('currentLangLabel').textContent = cfg.label;
+      document.documentElement.lang = cfg.htmlLang;
       document.querySelectorAll(`[data-${lang}]`).forEach(el => {
         el.textContent = el.getAttribute(`data-${lang}`);
       });
-    });
+      document.getElementById('langMenu').classList.add('hidden');
+    }
   </script>
 
 </body>
