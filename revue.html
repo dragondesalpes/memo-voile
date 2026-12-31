@@ -97,26 +97,69 @@
       6: { name: "Vocabulaire",           color: "#455A64" },
     };
 
-    const KNOWN_TITLES = {
-      3:  { title: "Bouée bâbord verte",                 theme: 1 },
-      4:  { title: "Bouée tribord rouge",                theme: 1 },
-      5:  { title: "Bouée de danger isolé",              theme: 1 },
-      6:  { title: "Bouée de danger cardinale Nord",     theme: 1 },
-      7:  { title: "Bouée de danger cardinale Sud",      theme: 1 },
-      8:  { title: "Bouée de danger cardinale Est",      theme: 1 },
-      9:  { title: "Bouée de danger cardinale Ouest",    theme: 1 },
-      10: { title: "Bouée d'amarrage",                   theme: 1 },
-      11: { title: "Priorités: Voilier bâbord amure",    theme: 2 },
-      12: { title: "Priorités: Voilier tribord amure",   theme: 2 },
-      13: { title: "Priorités: Voilier sous le vent",    theme: 2 },
-    };
+    const CARDS = [
+      // Thème 1 : Aides à la navigation (8)
+      { id: 3,  title: "Bouée bâbord verte",                                          theme: 1 },
+      { id: 4,  title: "Bouée tribord rouge",                                         theme: 1 },
+      { id: 5,  title: "Bouée de danger isolé",                                       theme: 1 },
+      { id: 6,  title: "Bouée de danger cardinale Nord",                              theme: 1 },
+      { id: 7,  title: "Bouée de danger cardinale Sud",                               theme: 1 },
+      { id: 8,  title: "Bouée de danger cardinale Est",                               theme: 1 },
+      { id: 9,  title: "Bouée de danger cardinale Ouest",                             theme: 1 },
+      { id: 10, title: "Bouée d'amarrage",                                            theme: 1 },
 
-    const CARDS = Array.from({ length: 50 }, (_, i) => {
-      const id = i + 3;
-      if (KNOWN_TITLES[id]) return { id, ...KNOWN_TITLES[id] };
-      const theme = ((id - 3) % 6) + 1;
-      return { id, title: `Carte #${id} — ${THEMES[theme].name}`, theme };
-    }).sort((a, b) => a.theme - b.theme || a.id - b.id);
+      // Thème 2 : Règles de route (5)
+      { id: 11, title: "Priorités: Voilier bâbord amure",                             theme: 2 },
+      { id: 12, title: "Priorités: Voilier tribord amure",                            theme: 2 },
+      { id: 13, title: "Priorités: Voilier sous le vent",                             theme: 2 },
+      { id: 14, title: "Priorités: Navire à moteur vs Voilier",                       theme: 2 },
+      { id: 15, title: "Priorités: Navire moteur à tribord",                          theme: 2 },
+
+      // Thème 3 : Navigation & Météo (8)
+      { id: 16, title: "Le mille nautique",                                           theme: 3 },
+      { id: 17, title: "La dérive",                                                   theme: 3 },
+      { id: 18, title: "La gîte",                                                     theme: 3 },
+      { id: 19, title: "Le grain noir",                                               theme: 3 },
+      { id: 20, title: "Beaufort 1",                                                  theme: 3 },
+      { id: 21, title: "Beaufort 3",                                                  theme: 3 },
+      { id: 22, title: "Beaufort 5",                                                  theme: 3 },
+      { id: 23, title: "Le courant de marée",                                         theme: 3 },
+
+      // Thème 4 : Manœuvres (12)
+      { id: 24, title: "Nœud de huit",                                                theme: 4 },
+      { id: 25, title: "Nœud de chaise",                                              theme: 4 },
+      { id: 26, title: "Nœud de cabestan",                                            theme: 4 },
+      { id: 27, title: "Nœud de taquet",                                              theme: 4 },
+      { id: 28, title: "Allures - Près",                                              theme: 4 },
+      { id: 29, title: "Allures - Travers",                                           theme: 4 },
+      { id: 30, title: "Allures - Vent arrière",                                      theme: 4 },
+      { id: 31, title: "Virement de bord",                                            theme: 4 },
+      { id: 32, title: "L'empannage",                                                 theme: 4 },
+      { id: 33, title: "Le winch",                                                    theme: 4 },
+      { id: 34, title: "Choquer",                                                     theme: 4 },
+      { id: 35, title: "Border",                                                      theme: 4 },
+
+      // Thème 5 : Sécurité (6)
+      { id: 36, title: "Drapeau de plongée",                                          theme: 5 },
+      { id: 37, title: "Extincteur ABC — Mode d'emploi et types de feux couverts à bord", theme: 5 },
+      { id: 38, title: "VFI (Veste de flottaison individuelle)",                      theme: 5 },
+      { id: 39, title: "VHF canal 16",                                                theme: 5 },
+      { id: 40, title: "Homme à la mer (MOB)",                                        theme: 5 },
+      { id: 41, title: "Message MAYDAY — Procédure radio en cas de danger grave et imminent", theme: 5 },
+
+      // Thème 6 : Vocabulaire (11)
+      { id: 42, title: "L'étrave",                                                    theme: 6 },
+      { id: 43, title: "Quille",                                                      theme: 6 },
+      { id: 44, title: "Le chandelier",                                               theme: 6 },
+      { id: 45, title: "Le balcon",                                                   theme: 6 },
+      { id: 46, title: "Safran",                                                      theme: 6 },
+      { id: 47, title: "Le génois",                                                   theme: 6 },
+      { id: 48, title: "Le piano (Bloqueurs)",                                        theme: 6 },
+      { id: 49, title: "Le point d'écoute",                                           theme: 6 },
+      { id: 50, title: "Le point de drisse",                                          theme: 6 },
+      { id: 51, title: "Les bandes de ris",                                           theme: 6 },
+      { id: 52, title: "Le point d'amure",                                            theme: 6 },
+    ];
 
     let activeTheme = "all";
     let searchQuery = "";
@@ -184,11 +227,11 @@
             <div class="perspective">
               <div class="card-inner ${isFlipped ? "is-flipped" : ""}" data-id="${card.id}">
                 <div class="card-face">
-                  <img src="${IMAGES_FOLDER}/${card.id}_A.png" alt="Carte ${card.id} recto - ${card.title}"
+                  <img src="${IMAGES_FOLDER}/${card.id}_A.png" loading="lazy" alt="Carte ${card.id} recto - ${card.title}"
                     onerror="this.onerror=null;this.src='${fallbackSvg(card, "A")}'" />
                 </div>
                 <div class="card-face card-back">
-                  <img src="${IMAGES_FOLDER}/${card.id}_B.png" alt="Carte ${card.id} verso - ${card.title}"
+                  <img src="${IMAGES_FOLDER}/${card.id}_B.png" loading="lazy" alt="Carte ${card.id} verso - ${card.title}"
                     onerror="this.onerror=null;this.src='${fallbackSvg(card, "B")}'" />
                 </div>
               </div>
@@ -240,8 +283,15 @@
       renderCards();
     });
 
-    renderFilters();
-    renderCards();
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", () => {
+        renderFilters();
+        renderCards();
+      });
+    } else {
+      renderFilters();
+      renderCards();
+    }
   </script>
 </body>
 </html>
